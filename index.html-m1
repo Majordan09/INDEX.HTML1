@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MJ ShareShelf | Community Resources</title>
+<style>
+:root{
+ --blue:#2459a6;--navy:#142e4d;--sky:#eaf3ff;
+ --cream:#faf9f5;--white:#fff;--text:#23344b;
+ --muted:#8290a1;--green:#27845d;--line:#e8edf3;
+ --shadow:0 12px 35px #203b5b0c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);
+ font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+ height:75px;background:white;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 6%;position:sticky;top:0;z-index:5
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;background:var(--blue);color:white;
+ display:grid;place-items:center;border-radius:14px;font-weight:bold}
+.brand strong{font-size:19px;color:var(--navy)}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+nav{display:flex;gap:5px;align-items:center}
+nav button{background:transparent;border:0;color:#59697b;
+ padding:12px;border-radius:9px;font-size:13px}
+nav button.active,nav button:hover{background:var(--sky);color:var(--blue)}
+nav button.admin{background:var(--blue);color:white}
+.menu{display:none;background:none;border:0;font-size:25px}
+main{max-width:1250px;margin:auto;padding:35px 5%}
+.page{display:none}
+.page.active{display:block}
+.hero{
+ background:linear-gradient(120deg,#142e4d,#2867b4);
+ border-radius:25px;padding:55px 6%;color:white;
+ display:grid;grid-template-columns:1.5fr 1fr;gap:20px;
+ align-items:center;overflow:hidden
+}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:12px 0}
+.hero p{color:#d9e9fa;line-height:1.8;max-width:520px}
+.eyebrow{letter-spacing:3px;font-size:11px;font-weight:bold;color:#76aaff}
+.hero .eyebrow{color:#b4d5ff}
+.hero-art{font-size:125px;text-align:center;
+ background:#ffffff15;border-radius:50%;padding:30px}
+.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:bold}
+.primary{background:var(--blue);color:white}
+.white{background:white;color:var(--blue)}
+.outline{border:1px solid #dce5ef;background:white;color:var(--navy)}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.section-head{display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin:35px 0 18px}
+.section-head h2{margin:0;color:var(--navy);font-size:24px}
+.section-head p{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:23px}
+.stat{background:white;border:1px solid var(--line);padding:22px;
+ border-radius:17px;box-shadow:var(--shadow)}
+.stat .symbol{font-size:24px}
+.stat strong{display:block;font-size:30px;margin:13px 0 5px;color:var(--navy)}
+.stat span{color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;
+ padding:21px;box-shadow:var(--shadow)}
+.card-icon{width:55px;height:55px;background:var(--sky);
+ display:grid;place-items:center;border-radius:15px;font-size:27px}
+.card h3{color:var(--navy);margin-bottom:7px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.tag{display:inline-block;background:#e9f5ee;color:var(--green);
+ padding:6px 10px;border-radius:20px;font-size:11px}
+.page-title{margin:10px 0 8px;font-size:35px;color:var(--navy)}
+.subtitle{color:var(--muted);line-height:1.7}
+.about-banner{background:var(--sky);border-radius:22px;padding:35px}
+.about-banner h2{color:var(--navy);font-size:26px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.resource-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.resource-toolbar input,.resource-toolbar select{
+ padding:13px;border:1px solid var(--line);border-radius:10px;
+ background:white;min-width:150px
+}
+.resource-toolbar input{flex:1}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.resource{background:white;border:1px solid var(--line);
+ border-radius:16px;padding:19px}
+.resource-top{display:flex;justify-content:space-between;align-items:center}
+.resource-icon{font-size:30px}
+.resource h3{margin:13px 0 5px;color:var(--navy)}
+.resource small{color:var(--muted)}
+.quantity{font-size:22px;font-weight:bold;margin:15px 0 7px}
+.bar{height:6px;background:#edf0f4;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--blue)}
+.resource-actions{display:flex;gap:8px;margin-top:15px}
+.resource-actions button{font-size:11px;padding:9px}
+.admin-panel{background:white;border:1px solid var(--line);
+ border-radius:18px;padding:22px;margin-top:25px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--muted)}
+td{font-size:13px}
+.modal-bg{display:none;position:fixed;inset:0;background:#0c203c99;
+ z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:white;border-radius:19px;padding:25px;
+ width:min(450px,100%);max-height:90vh;overflow:auto}
+.modal input,.modal select,.modal textarea{
+ width:100%;padding:12px;border:1px solid var(--line);
+ border-radius:9px;margin:7px 0 14px
+}
+.modal label{font-size:12px;font-weight:bold}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px}
+.notice{padding:15px;background:#fff5e6;border-radius:12px;
+ color:#98621c;font-size:12px;line-height:1.6}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+footer{background:var(--navy);color:white;padding:35px 7%;
+ margin-top:45px;display:flex;justify-content:space-between;gap:20px}
+footer p{color:#c4d5e7;font-size:12px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);
+ color:white;padding:14px 20px;border-radius:10px;display:none;z-index:30}
+.toast.show{display:block}
+@media(max-width:850px){
+ nav{display:none;position:absolute;top:75px;left:0;right:0;
+ background:white;padding:15px;flex-direction:column;align-items:stretch;
+ box-shadow:var(--shadow)}
+ nav.open{display:flex}
+ nav button{text-align:left}
+ .menu{display:block}
+ .hero{grid-template-columns:1fr;padding:35px 7%}
+ .hero-art{display:none}
+ .cards,.resource-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+ main{padding:23px 4%}
+ .stats{grid-template-columns:1fr}
+ .cards,.resource-grid,.about-grid{grid-template-columns:1fr}
+ .hero h1{font-size:35px}
+ .page-title{font-size:29px}
+ footer{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div class="logo">MJ</div>
+  <div><strong>ShareShelf</strong><small>COMMUNITY RESOURCE HUB</small></div>
+ </div>
+ <button class="menu" id="menuBtn">☰</button>
+ <nav id="navigation">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="about">About Us</button>
+  <button data-page="resources">All Resources</button>
+  <button data-page="visitor">Visitor</button>
+  <button class="admin" data-page="admin">Admin</button>
+ </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">WELCOME TO MJ SHAREShelf</div>
+   <h1>Sharing resources.<br>Building a caring community.</h1>
+   <p>A simple community resource hub where people can discover available pantry supplies and organizers can manage donations.</p>
+   <div class="hero-buttons">
+    <button class="btn white" onclick="showPage('resources')">Explore Resources →</button>
+    <button class="btn outline" onclick="showPage('about')">Learn About Us</button>
+   </div>
+  </div>
+  <div class="hero-art">🧺</div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="symbol">📦</div><strong id="homeTypes">0</strong><span>Resource Categories</span></div>
+  <div class="stat"><div class="symbol">🌾</div><strong id="homeQuantity">0</strong><span>Total Available Units</span></div>
+  <div class="stat"><div class="symbol">💚</div><strong id="homeAvailable">0</strong><span>Available Resources</span></div>
+ </div>
+
+ <div class="section-head">
+  <div><h2>Featured Resources</h2><p>Explore some of the supplies in our community pantry.</p></div>
+  <button class="btn outline" onclick="showPage('resources')">View all →</button>
+ </div>
+ <div class="cards" id="featured"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+ <div class="eyebrow">OUR STORY</div>
+ <h1 class="page-title">About MJ ShareShelf</h1>
+ <p class="subtitle">A community-centered platform created to make resource sharing more organized, accessible and meaningful.</p>
+ <div class="about-banner">
+  <div style="font-size:42px">🤝</div>
+  <h2>Everyone deserves access to essential resources.</h2>
+  <p class="subtitle">MJ ShareShelf is a small community pantry resource management system. It helps organizers record available supplies and allows visitors to view what resources are currently listed.</p>
+ </div>
+ <div class="about-grid">
+  <div class="card"><div class="card-icon">🎯</div><h3>Our Mission</h3><p>To make community resources easier to organize, monitor and discover through a simple digital platform.</p></div>
+  <div class="card"><div class="card-icon">🌍</div><h3>Our Vision</h3><p>A connected and caring community where people support one another through resource sharing.</p></div>
+  <div class="card"><div class="card-icon">📋</div><h3>Our Objectives</h3><p>Maintain organized inventory records, display available supplies and provide an accessible resource directory.</p></div>
+  <div class="card"><div class="card-icon">💙</div><h3>Our Values</h3><p>Kindness, transparency, cooperation, responsibility and community participation.</p></div>
+ </div>
+</section>
+
+<!-- ALL RESOURCES -->
+<section class="page" id="resources">
+ <div class="eyebrow">RESOURCE DIRECTORY</div>
+ <h1 class="page-title">All Resources</h1>
+ <p class="subtitle">Find out what supplies are currently recorded in the community pantry.</p>
+ <div class="resource-toolbar">
+  <input id="search" placeholder="🔍 Search resources...">
+  <select id="category">
+   <option value="all">All Categories</option>
+   <option>Rice & Grains</option>
+   <option>Canned Goods</option>
+   <option>Personal Care</option>
+   <option>Drinks</option>
+   <option>Other</option>
+  </select>
+  <select id="availability">
+   <option value="all">All Availability</option>
+   <option value="available">Available</option>
+   <option value="low">Low Stock</option>
+  </select>
+ </div>
+ <div class="resource-grid" id="resourceGrid"></div>
+</section>
+
+<!-- VISITOR -->
+<section class="page" id="visitor">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">COMMUNITY VISITOR PORTAL</div>
+   <h1>Welcome, Visitor! 👋</h1>
+   <p>Looking for available community pantry supplies? Explore the resource directory and see what items are currently listed.</p>
+   <div class="hero-buttons">
+    <button class="btn white" onclick="showPage('resources')">Browse Resources →</button>
+   </div>
+  </div>
+  <div class="hero-art">🌱</div>
+ </div>
+ <div class="section-head"><div><h2>Visitor Information</h2><p>Everything you need to know about our resource hub.</p></div></div>
+ <div class="cards">
+  <div class="card"><div class="card-icon">🔎</div><h3>Explore Supplies</h3><p>Search and browse the available pantry resources by category.</p></div>
+  <div class="card"><div class="card-icon">📊</div><h3>Check Availability</h3><p>View the recorded quantities and identify resources marked as available or low stock.</p></div>
+  <div class="card"><div class="card-icon">ℹ️</div><h3>Know Our Project</h3><p>Learn about the purpose and goals of MJ ShareShelf.</p></div>
+ </div>
+ <div class="notice" style="margin-top:22px">
+  <strong>Visitor Notice:</strong> The quantities shown are sample inventory records. Please confirm actual availability with the community pantry organizer. This website does not process reservations or guarantee supplies.
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="admin">
+ <div class="eyebrow">MANAGEMENT WORKSPACE</div>
+ <h1 class="page-title">Admin Dashboard</h1>
+ <p class="subtitle">Manage the community pantry resource records.</p>
+ <div class="notice">Demo administrator area. This classroom project does not include real login security or a server.</div>
+ <div class="section-head">
+  <div><h2>Manage Resources</h2><p>Add, update or remove pantry records.</p></div>
+  <button class="btn primary" onclick="openForm()">＋ Add Resource</button>
+ </div>
+ <div class="admin-panel">
+  <table>
+   <thead><tr><th>RESOURCE</th><th>CATEGORY</th><th>QUANTITY</th><th>DATE</th><th>ACTIONS</th></tr></thead>
+   <tbody id="adminRows"></tbody>
+  </table>
+  <div class="empty" id="adminEmpty" style="display:none">No resources recorded.</div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div><strong>MJ ShareShelf 🧺</strong><p>Sharing resources. Building a caring community.</p></div>
+ <div><strong>Quick Links</strong><p>Home · About · Resources · Visitor</p><p>Community Resource Management System</p></div>
+</footer>
+
+<!-- ADD RESOURCE FORM -->
+<div class="modal-bg" id="modal">
+ <div class="modal">
+  <h2 id="formTitle">Add New Resource</h2>
+  <p class="subtitle">Enter the resource details below.</p>
+  <form id="resourceForm">
+   <label>Resource Name</label>
+   <input id="rName" maxlength="50" placeholder="e.g. Rice" required>
+   <label>Category</label>
+   <select id="rCategory" required>
+    <option value="">Select category</option>
+    <option>Rice & Grains</option>
+    <option>Canned Goods</option>
+    <option>Personal Care</option>
+    <option>Drinks</option>
+    <option>Other</option>
+   </select>
+   <label>Quantity (units)</label>
+   <input id="rQty" type="number" min="1" max="9999" required>
+   <label>Date Recorded</label>
+   <input id="rDate" type="date" required>
+   <p id="formError" style="color:#c33;font-size:12px"></p>
+   <div class="modal-actions">
+    <button class="btn outline" type="button" onclick="closeForm()">Cancel</button>
+    <button class="btn primary" type="submit">Save Resource</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="mj_shareshelf_v2";
+const sample=[
+ {id:1,name:"Rice",category:"Rice & Grains",qty:25,date:"2026-11-25"},
+ {id:2,name:"Sardines",category:"Canned Goods",qty:18,date:"2026-11-25"},
+ {id:3,name:"Bath Soap",category:"Personal Care",qty:4,date:"2026-11-26"},
+ {id:4,name:"Bottled Water",category:"Drinks",qty:12,date:"2026-11-26"},
+ {id:5,name:"Instant Noodles",category:"Other",qty:30,date:"2026-11-26"},
+ {id:6,name:"Canned Corned Beef",category:"Canned Goods",qty:8,date:"2026-11-26"}
+];
+let data;
+try{
+ data=localStorage.getItem(KEY);
+ data=data===null?sample:JSON.parse(data);
+ if(!Array.isArray(data))data=sample;
+}catch(e){data=sample;}
+
+let editId=null;
+const $=id=>document.getElementById(id);
+const icons={
+ "Rice & Grains":"🌾","Canned Goods":"🥫",
+ "Personal Care":"🧼","Drinks":"💧","Other":"📦"
+};
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(data));}
+ catch(e){alert("Could not save data in this browser.");}
+}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll("nav button[data-page]").forEach(b=>{
+ b.classList.toggle("active",b.dataset.page===id);
+ });
+ $("navigation").classList.remove("open");
+ window.scrollTo(0,0);
+ render();
+}
+document.querySelectorAll("nav button[data-page]").forEach(b=>{
+ b.onclick=()=>showPage(b.dataset.page);
+});
+$("menuBtn").onclick=()=>$("navigation").classList.toggle("open");
+
+function notify(message){
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
+ setTimeout(()=>$("toast").classList.remove("show"),2200);
+}
+function dateText(d){
+ return d?new Date(d+"T00:00:00").toLocaleDateString("en-PH",
+ {month:"short",day:"numeric",year:"numeric"}):"—";
+}
+function render(){
+ const total=data.reduce((s,x)=>s+Number(x.qty),0);
+ const available=data.filter(x=>x.qty>5).length;
+ const cats=new Set(data.map(x=>x.category));
+ $("homeTypes").textContent=cats.size;
+ $("homeQuantity").textContent=total;
+ $("homeAvailable").textContent=available;
+
+ $("featured").innerHTML=data.slice(0,3).map(x=>`
+ <div class="card">
+ <div class="card-icon">${icons[x.category]||"📦"}</div>
+ <h3>${safe(x.name)}</h3>
+ <p>${safe(x.category)}</p>
+ <span class="tag">${x.qty>5?"Available":"Low Stock"}</span>
+ </div>`).join("")||'<div class="empty">No featured resources yet.</div>';
+
+ const search=$("search").value.toLowerCase();
+ const cat=$("category").value;
+ const availability=$("availability").value;
+
+ const filtered=data.filter(x=>
+ x.name.toLowerCase().includes(search)&&
+ (cat==="all"||x.category===cat)&&
+ (availability==="all"||
+ (availability==="available"&&x.qty>5)||
+ (availability==="low"&&x.qty<=5))
+ );
+
+ $("resourceGrid").innerHTML=filtered.map(x=>`
+ <div class="resource">
+  <div class="resource-top">
+   <div class="resource-icon">${icons[x.category]||"📦"}</div>
+   <span class="tag">${x.qty>5?"Available":"Low Stock"}</span>
+  </div>
+  <h3>${safe(x.name)}</h3>
+  <small>${safe(x.category)} · Recorded ${dateText(x.date)}</small>
+  <div class="quantity">${x.qty} <small>units</small></div>
+  <div class="bar"><span style="width:${Math.min(x.qty/30*100,100)}%"></span></div>
+ </div>`).join("")||'<div class="empty">No matching resources found.</div>';
+
+ $("adminRows").innerHTML=data.map(x=>`
+ <tr>
+  <td><strong>${safe(x.name)}</strong></td>
+  <td>${safe(x.category)}</td>
+  <td>${x.qty} units</td>
+  <td>${dateText(x.date)}</td>
+  <td>
+   <button class="btn outline" onclick="editResource(${x.id})">Edit</button>
+   <button class="btn outline" onclick="deleteResource(${x.id})">Delete</button>
+  </td>
+ </tr>`).join("");
+ $("adminEmpty").style.display=data.length?"none":"block";
+}
+function openForm(){
+ editId=null;
+ $("formTitle").textContent="Add New Resource";
+ $("resourceForm").reset();
+ $("rDate").value=new Date().toISOString().slice(0,10);
+ $("formError").textContent="";
+ $("modal").classList.add("show");
+}
+function closeForm(){
+ $("modal").classList.remove("show");
+ editId=null;
+}
+function editResource(id){
+ const x=data.find(a=>a.id===id);
+ if(!x)return;
+ editId=id;
+ $("formTitle").textContent="Edit Resource";
+ $("rName").value=x.name;
+ $("rCategory").value=x.category;
+ $("rQty").value=x.qty;
+ $("rDate").value=x.date;
+ $("formError").textContent="";
+ $("modal").classList.add("show");
+}
+function deleteResource(id){
+ const x=data.find(a=>a.id===id);
+ if(!x||!confirm("Delete "+x.name+"?"))return;
+ data=data.filter(a=>a.id!==id);
+ save();render();notify("Resource deleted.");
+}
+$("resourceForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=$("rName").value.trim();
+ const category=$("rCategory").value;
+ const qty=Number($("rQty").value);
+ const date=$("rDate").value;
+ if(!name||!category||!date||!Number.isInteger(qty)||qty<1||qty>9999){
+ $("formError").textContent="Please enter valid details and a quantity from 1 to 9,999.";
+ return;
+ }
+ if(date>new Date().toISOString().slice(0,10)){
+ $("formError").textContent="Future dates are not allowed.";
+ return;
+ }
+ if(data.some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.id!==editId)){
+ $("formError").textContent="This resource already exists.";
+ return;
+ }
+ if(editId!==null){
+ data=data.map(x=>x.id===editId?{...x,name,category,qty,date}:x);
+ notify("Resource updated!");
+ }else{
+ data.push({id:Date.now(),name,category,qty,date});
+ notify("New resource added!");
+ }
+ save();closeForm();render();
+};
+$("search").oninput=render;
+$("category").onchange=render;
+$("availability").onchange=render;
+$("modal").onclick=e=>{if(e.target===$("modal"))closeForm();};
+render();
+</script>
+</body>
+</html>
